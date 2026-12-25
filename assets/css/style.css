@@ -1,0 +1,1154 @@
+
+/* =========================================
+   01. DESIGN SYSTEM
+========================================= */
+
+:root {
+    --bg-primary: #080E19;
+    --bg-secondary: #111C2E;
+
+    --accent-blue: #38BDF8;
+    --accent-green: #2DD4BF;
+
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+
+    --border-color: #253247;
+
+    --font-primary: 'Segoe UI', Arial, sans-serif;
+    --max-width: 1200px;
+}
+
+
+/* =========================================
+   02. RESET E CONFIGURAÇÕES GLOBAIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+::selection {
+    background-color: var(--accent-green);
+    color: var(--bg-primary);
+}
+
+
+/* =========================================
+   03. HEADER E NAVEGAÇÃO
+========================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background-color: rgba(8, 14, 25, 0.95);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+nav {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 20px 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav > a {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent-green);
+}
+
+nav ul {
+    display: flex;
+    gap: 28px;
+}
+
+nav ul a {
+    font-size: 14px;
+    color: var(--text-secondary);
+    transition: color 0.2s ease;
+}
+
+nav ul a:hover {
+    color: var(--accent-green);
+}
+
+
+/* =========================================
+   04. CONFIGURAÇÕES DAS SEÇÕES
+========================================= */
+
+section {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 80px 32px;
+}
+
+section h2 {
+    font-size: 30px;
+    margin-bottom: 24px;
+}
+
+section p {
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   05. HERO SECTION
+========================================= */
+
+#inicio {
+    min-height: 85vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    gap: 20px;
+}
+
+#inicio > p:first-child {
+    color: var(--accent-green);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#inicio h1 {
+    font-size: clamp(36px, 6vw, 72px);
+    line-height: 1.15;
+    font-weight: 800;
+    max-width: 900px;
+}
+
+#inicio h2 {
+    color: var(--accent-blue);
+    font-size: clamp(22px, 3vw, 36px);
+    font-weight: 500;
+    margin-bottom: 0;
+}
+
+#inicio > a {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 14px 28px;
+
+    background-color: var(--accent-green);
+    color: var(--bg-primary);
+
+    font-weight: 700;
+    border-radius: 8px;
+
+    transition: transform 0.2s ease,
+                background-color 0.2s ease;
+}
+
+#inicio > a:hover {
+    background-color: #5EEAD4;
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   06. SEÇÕES SECUNDÁRIAS
+========================================= */
+
+#sobre,
+#competencias,
+#projetos,
+#pesquisa,
+#experiencia {
+    border-top: 1px solid var(--border-color);
+}
+
+
+/* =========================================
+   07. FOOTER
+========================================= */
+
+footer {
+    padding: 48px 24px;
+    text-align: center;
+
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+}
+
+footer p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+
+/* =========================================
+   08. RESPONSIVIDADE INICIAL
+========================================= */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    section {
+        padding: 60px 24px;
+    }
+
+    #inicio {
+        min-height: 75vh;
+    }
+
+    section h2 {
+        font-size: 26px;
+    }
+}
+
+
+/* =========================================
+   09. ACESSIBILIDADE
+========================================= */
+
+a:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+
+/* =========================================
+   10. HERO SECTION — DARK ANALYTICS
+========================================= */
+
+#inicio.hero {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 60px;
+    min-height: 620px;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.hero-label {
+    color: var(--accent-green);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.hero-content h1 {
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.15;
+}
+
+.hero-description {
+    font-size: 18px;
+    max-width: 550px;
+}
+
+.hero-education {
+    font-size: 14px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--accent-green);
+    color: var(--bg-primary);
+}
+
+.btn-primary:hover {
+    background: #5EEAD4;
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+
+/* =========================================
+   11. PAINEL VISUAL
+========================================= */
+
+.hero-dashboard {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: var(--text-secondary);
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    box-shadow: 0 0 12px var(--accent-green);
+}
+
+.dashboard-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+
+    height: 200px;
+    margin: 35px 0;
+    padding-top: 15px;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.chart-bar {
+    flex: 1;
+    height: var(--height);
+
+    background: linear-gradient(
+        to top,
+        #164E63,
+        var(--accent-blue)
+    );
+
+    border-radius: 4px 4px 0 0;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+}
+
+.chart-bar:hover {
+    opacity: 1;
+}
+
+.dashboard-skills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.dashboard-skills span {
+    padding: 12px 8px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    color: var(--accent-blue);
+    text-align: center;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   12. HERO — RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 900px) {
+
+    #inicio.hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        min-height: auto;
+    }
+
+    .hero-dashboard {
+        width: 100%;
+        max-width: 550px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .btn-primary,
+    .btn-secondary,
+    .chart-bar {
+        transition: none;
+    }
+
+}
+
+/* =========================================
+   13. SECTION LABELS
+========================================= */
+
+.section-label {
+    display: block;
+    color: var(--accent-green);
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    max-width: 700px;
+    margin-bottom: 32px;
+}
+
+
+/* =========================================
+   14. ABOUT ME
+========================================= */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.about-text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.about-text p {
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.about-info {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 28px;
+}
+
+.info-item {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.info-item:first-child {
+    padding-top: 0;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.info-item > span {
+    color: var(--accent-green);
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.info-item h3 {
+    font-size: 16px;
+    margin-top: 6px;
+}
+
+.info-item p {
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+
+/* =========================================
+   15. TECHNICAL SKILLS
+========================================= */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 28px;
+
+    transition: transform 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-blue);
+}
+
+.skill-number {
+    display: block;
+    font-family: monospace;
+    color: var(--accent-blue);
+    font-size: 26px;
+    margin-bottom: 16px;
+}
+
+.skill-card h3 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-tags span {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 5px 10px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   16. ABOUT E SKILLS — RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-card {
+        padding: 22px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .skill-card {
+        transition: none;
+    }
+
+}
+
+/* =========================================
+   17. FEATURED PROJECTS
+========================================= */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+
+    padding: 30px;
+
+    transition: transform 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.project-card:hover {
+    border-color: var(--accent-blue);
+    transform: translateY(-4px);
+}
+
+.featured-project {
+    grid-column: 1 / -1;
+
+    background: linear-gradient(
+        135deg,
+        var(--bg-secondary),
+        var(--bg-primary)
+    );
+
+    border-color: rgba(56, 189, 248, 0.35);
+}
+
+
+/* =========================================
+   18. PROJECT HEADER E STATUS
+========================================= */
+
+.project-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.project-category {
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--accent-blue);
+}
+
+.project-status {
+    font-size: 11px;
+    font-weight: 600;
+
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.project-status.completed {
+    background: rgba(45, 212, 191, 0.1);
+    color: var(--accent-green);
+    border: 1px solid rgba(45, 212, 191, 0.25);
+}
+
+.project-status.development {
+    background: rgba(234, 179, 8, 0.08);
+    color: #FACC15;
+    border: 1px solid rgba(234, 179, 8, 0.2);
+}
+
+.project-card h3 {
+    font-size: 22px;
+    line-height: 1.4;
+}
+
+.featured-project h3 {
+    font-size: clamp(24px, 3vw, 32px);
+}
+
+.project-description {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   19. PROJECT METRICS
+========================================= */
+
+.project-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+    padding: 24px 0;
+
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.metric-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.metric-item strong {
+    font-size: 32px;
+    line-height: 1.3;
+    color: var(--accent-blue);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.metric-item span {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.project-note {
+    margin-top: auto;
+    padding-top: 12px;
+
+    font-size: 12px;
+    font-style: italic;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   20. PROJECTS — RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        padding: 24px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .project-metrics {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .metric-item strong {
+        font-size: 28px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .project-card {
+        transition: none;
+    }
+
+}
+
+/* =========================================
+   21. ACADEMIC & RESEARCH
+========================================= */
+
+.research-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.research-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 30px;
+}
+
+.research-label {
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--accent-green);
+}
+
+.research-card h3 {
+    font-size: 22px;
+    line-height: 1.4;
+}
+
+.research-card h4 {
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 900px;
+}
+
+.research-card p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.research-card .institution {
+    color: var(--accent-blue);
+    font-size: 14px;
+}
+
+.research-divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 8px 0;
+}
+
+.research-card .research-date {
+    font-size: 13px;
+    font-style: italic;
+}
+
+
+/* =========================================
+   22. PROFESSIONAL EXPERIENCE
+========================================= */
+
+.timeline {
+    position: relative;
+    margin-left: 12px;
+    padding-left: 36px;
+
+    border-left: 2px solid var(--border-color);
+}
+
+.timeline-item {
+    position: relative;
+
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    padding: 28px;
+    margin-bottom: 28px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-item::before {
+    content: "";
+
+    position: absolute;
+    top: 32px;
+    left: -45px;
+
+    width: 14px;
+    height: 14px;
+
+    border: 3px solid var(--bg-primary);
+    border-radius: 50%;
+
+    background: var(--accent-green);
+    box-shadow: 0 0 12px rgba(45, 212, 191, 0.4);
+}
+
+.timeline-date {
+    display: block;
+
+    color: var(--accent-blue);
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    margin-bottom: 12px;
+}
+
+.timeline-item h3 {
+    font-size: 22px;
+    line-height: 1.4;
+}
+
+.timeline-item .timeline-company {
+    color: var(--accent-green);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin: 22px 0;
+    padding-left: 18px;
+
+    list-style: disc;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.experience-list li::marker {
+    color: var(--accent-blue);
+}
+
+
+/* =========================================
+   23. RESEARCH & EXPERIENCE — RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .research-card {
+        padding: 22px;
+    }
+
+    .research-card h3 {
+        font-size: 20px;
+    }
+
+    .research-card h4 {
+        font-size: 16px;
+    }
+
+    .timeline {
+        margin-left: 6px;
+        padding-left: 22px;
+    }
+
+    .timeline-item {
+        padding: 20px;
+    }
+
+    .timeline-item::before {
+        left: -31px;
+    }
+
+    .timeline-item h3 {
+        font-size: 19px;
+    }
+
+}
+
+/* =========================================
+   24. CONTACT SECTION
+========================================= */
+
+#contato {
+    background: var(--bg-secondary);
+    padding: 80px 32px 32px;
+}
+
+.contact-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+#contato h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin-bottom: 20px;
+}
+
+.contact-description {
+    max-width: 650px;
+    margin: 0 auto 40px;
+    font-size: 16px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+
+    text-align: left;
+    padding: 24px;
+
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    transition: border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+a.contact-card:hover {
+    border-color: var(--accent-green);
+    transform: translateY(-4px);
+}
+
+.contact-code {
+    color: var(--accent-blue);
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.contact-card h3 {
+    font-size: 20px;
+}
+
+.contact-card p {
+    font-size: 13px;
+}
+
+.contact-link {
+    color: var(--accent-green);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.contact-pending {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+
+/* =========================================
+   25. FOOTER
+========================================= */
+
+.footer-bottom {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.footer-logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent-green);
+}
+
+.back-to-top {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.back-to-top:hover {
+    color: var(--accent-green);
+}
+
+.footer-tech {
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+.portfolio-version {
+    display: inline-block;
+    margin-top: 20px;
+
+    color: var(--accent-green);
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   26. CONTACT — RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    #contato {
+        padding: 60px 24px 24px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-card {
+        padding: 22px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-card {
+        transition: none;
+    }
+
+}
